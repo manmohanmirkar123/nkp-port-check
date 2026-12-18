@@ -1,0 +1,12 @@
+NKP port check  role=bastion  host=jumphost  timeout=2s
+GROUP      TARGET                       PORT    PROTO RESULT    DESCRIPTION
+----------------------------------------------------------------------------------------------------
+PC         172.28.10.10                 9440    tcp   OPEN      NKP CLI / CAPX bootstrap -> Prism Central API
+VIP        172.28.10.50                 6443    tcp   OPEN      kubectl / NKP CLI -> cluster API server
+CP_NODES   172.28.10.31                 22      tcp   OPEN      SSH to control-plane nodes (troubleshooting)
+CP_NODES   172.28.10.32                 22      tcp   OPEN      SSH to control-plane nodes (troubleshooting)
+CP_NODES   172.28.10.33                 22      tcp   OPEN      SSH to control-plane nodes (troubleshooting)
+REGISTRY   registry.nkp.lab             443     tcp   OPEN      Pull NKP bundles / images
+----------------------------------------------------------------------------------------------------
+OPEN: 6   REFUSED (fw open, no listener): 0   BLOCKED/FAILED: 0   SKIPPED: 0
+CSV written to /results/jumphost.csv

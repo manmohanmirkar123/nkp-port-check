@@ -1,0 +1,7 @@
+# host          role     [ssh-user]
+10.0.1.11       cp       nutanix
+10.0.1.12       cp       nutanix
+10.0.1.13       cp       nutanix
+10.0.1.21       worker   nutanix
+10.0.1.22       worker   nutanix
+10.0.1.23       worker   nutanix

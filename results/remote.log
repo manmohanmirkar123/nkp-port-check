@@ -1,0 +1,19 @@
+Checking nodes from Manmohans-MacBook-Air.local (parallel=5) ...
+
+NODE                   STATUS     OPEN  REFUSED  BLOCKED   SKIP  NOTE
+--------------------------------------------------------------------------------
+cp1                    BLOCKED      47        0        1      4  see results/remote/cp1.log
+cp2                    BLOCKED      47        0        1      4  see results/remote/cp2.log
+cp3                    BLOCKED      47        0        1      4  see results/remote/cp3.log
+worker1                BLOCKED      40        0        1      4  see results/remote/worker1.log
+worker2                BLOCKED      40        0        1      4  see results/remote/worker2.log
+jumphost               BLOCKED       5        0        1      0  see results/remote/jumphost.log
+
+Merged CSV: results/remote/all-results.csv
+Blocked paths:
+  cp1          -> 172.28.10.10           9440/tcp  FILTERED
+  cp2          -> 172.28.10.10           9440/tcp  FILTERED
+  cp3          -> 172.28.10.10           9440/tcp  FILTERED
+  jumphost     -> 172.28.10.10           9440/tcp  FILTERED
+  worker1      -> 172.28.10.10           9440/tcp  FILTERED
+  worker2      -> 172.28.10.10           9440/tcp  FILTERED

@@ -1,0 +1,10 @@
+source_role,source_host,target_group,target,port,proto,result,description
+bastion,Manmohans-MacBook-Air.local,PC,10.0.0.10,9440,tcp,PLANNED,"NKP CLI / CAPX bootstrap -> Prism Central API"
+bastion,Manmohans-MacBook-Air.local,VIP,10.0.1.50,6443,tcp,PLANNED,"kubectl / NKP CLI -> cluster API server"
+bastion,Manmohans-MacBook-Air.local,CP_NODES,10.0.1.11,22,tcp,PLANNED,"SSH to control-plane nodes (troubleshooting)"
+bastion,Manmohans-MacBook-Air.local,CP_NODES,10.0.1.12,22,tcp,PLANNED,"SSH to control-plane nodes (troubleshooting)"
+bastion,Manmohans-MacBook-Air.local,CP_NODES,10.0.1.13,22,tcp,PLANNED,"SSH to control-plane nodes (troubleshooting)"
+bastion,Manmohans-MacBook-Air.local,REGISTRY,registry-1.docker.io,443,tcp,PLANNED,"Pull NKP bundles / images"
+bastion,Manmohans-MacBook-Air.local,REGISTRY,ghcr.io,443,tcp,PLANNED,"Pull NKP bundles / images"
+bastion,Manmohans-MacBook-Air.local,REGISTRY,quay.io,443,tcp,PLANNED,"Pull NKP bundles / images"
+bastion,Manmohans-MacBook-Air.local,REGISTRY,registry.k8s.io,443,tcp,PLANNED,"Pull NKP bundles / images"

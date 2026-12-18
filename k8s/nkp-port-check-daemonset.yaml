@@ -1,0 +1,94 @@
+# Run nkp-port-check.sh on every NKP node via kubectl - no SSH needed.
+# hostNetwork: true => checks run with the node's own IP (same as the firewall sees).
+#
+#   kubectl create ns nkp-port-check
+#   kubectl -n nkp-port-check create configmap nkp-port-check-script --from-file=nkp-port-check.sh
+#   kubectl -n nkp-port-check create configmap nkp-port-check-env --from-env-file=site.env
+#   kubectl apply -f nkp-port-check-daemonset.yaml
+#   kubectl -n nkp-port-check logs -l app=nkp-port-check --prefix --tail=-1     # tables
+#   kubectl -n nkp-port-check logs -l app=nkp-port-check --prefix | grep FILTERED
+#   kubectl delete ns nkp-port-check                                             # cleanup
+#
+# Air-gapped? change the image to your mirror (needs bash + coreutils only).
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: nkp-port-check-cp
+  namespace: nkp-port-check
+spec:
+  selector:
+    matchLabels: { app: nkp-port-check, role: cp }
+  template:
+    metadata:
+      labels: { app: nkp-port-check, role: cp }
+    spec:
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      tolerations: [{ operator: Exists }]
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - { key: node-role.kubernetes.io/control-plane, operator: Exists }
+      containers:
+        - name: check
+          image: debian:bookworm-slim
+          envFrom: [{ configMapRef: { name: nkp-port-check-env } }]
+          command: ["bash", "-c"]
+          args:
+            - |
+              /scripts/nkp-port-check.sh --role cp --timeout 3 \
+                ${PC:+--pc $PC} ${PE:+--pe $PE} ${DSIP:+--dsip $DSIP} ${VIP:+--vip $VIP} \
+                ${CP_NODES:+--cp-nodes $CP_NODES} ${WORKERS:+--workers $WORKERS} \
+                ${REGISTRY:+--registry $REGISTRY} ${DNS:+--dns $DNS} ${NTP:+--ntp $NTP}
+              echo "EXIT=$?"; sleep infinity      # keep pod so logs stay readable
+          resources:
+            requests: { cpu: 10m, memory: 16Mi }
+            limits:   { cpu: 100m, memory: 64Mi }
+          volumeMounts: [{ name: script, mountPath: /scripts }]
+      volumes:
+        - name: script
+          configMap: { name: nkp-port-check-script, defaultMode: 0755 }
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: nkp-port-check-worker
+  namespace: nkp-port-check
+spec:
+  selector:
+    matchLabels: { app: nkp-port-check, role: worker }
+  template:
+    metadata:
+      labels: { app: nkp-port-check, role: worker }
+    spec:
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      tolerations: [{ operator: Exists }]
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - { key: node-role.kubernetes.io/control-plane, operator: DoesNotExist }
+      containers:
+        - name: check
+          image: debian:bookworm-slim
+          envFrom: [{ configMapRef: { name: nkp-port-check-env } }]
+          command: ["bash", "-c"]
+          args:
+            - |
+              /scripts/nkp-port-check.sh --role worker --timeout 3 \
+                ${PC:+--pc $PC} ${PE:+--pe $PE} ${DSIP:+--dsip $DSIP} ${VIP:+--vip $VIP} \
+                ${CP_NODES:+--cp-nodes $CP_NODES} ${WORKERS:+--workers $WORKERS} \
+                ${REGISTRY:+--registry $REGISTRY} ${DNS:+--dns $DNS} ${NTP:+--ntp $NTP}
+              echo "EXIT=$?"; sleep infinity      # keep pod so logs stay readable
+          resources:
+            requests: { cpu: 10m, memory: 16Mi }
+            limits:   { cpu: 100m, memory: 64Mi }
+          volumeMounts: [{ name: script, mountPath: /scripts }]
+      volumes:
+        - name: script
+          configMap: { name: nkp-port-check-script, defaultMode: 0755 }

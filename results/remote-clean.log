@@ -1,0 +1,14 @@
+Checking nodes from Manmohans-MacBook-Air.local (parallel=5) ...
+
+NODE                   STATUS     OPEN  REFUSED  BLOCKED   SKIP  NOTE
+--------------------------------------------------------------------------------
+cp1                    OK           48        0        0      4  
+cp2                    OK           48        0        0      4  
+cp3                    OK           48        0        0      4  
+worker1                OK           41        0        0      4  
+worker2                OK           41        0        0      4  
+jumphost               OK            6        0        0      0  
+
+Merged CSV: results/remote-clean/all-results.csv
+Blocked paths:
+  none

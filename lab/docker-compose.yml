@@ -1,0 +1,90 @@
+# NKP port-check lab: every Nutanix / NKP component is a container with a
+# fixed IP that listens on its real ports. Nothing is blocked by default.
+# To demo a firewall drop, add BLOCK_PORTS to a service, e.g.
+#   environment: { LISTEN_PORTS: "9440", BLOCK_PORTS: "9440" }
+x-node: &node
+  build:
+    context: ..               # project root (Dockerfile copies ../nkp-port-check.sh)
+    dockerfile: lab/Dockerfile
+    args:
+      BASE: ${LAB_BASE:-debian:bookworm-slim}
+      INSTALL_PKGS: ${LAB_INSTALL_PKGS:-1}
+  image: nkp-port-lab:latest
+  cap_add: [NET_ADMIN]
+  volumes:
+    - ./lab.env:/lab/lab.env:ro
+    - ../results:/results
+
+x-cp-ports: &cp_ports "22,6443,2379,2380,10257,10259,10250,179,5473,1338,10256,30000-32767"
+x-wk-ports: &wk_ports "22,10250,179,5473,1338,10256,30000-32767"
+
+services:
+  jumphost:            # bastion / NKP CLI host - runs the checks
+    <<: *node
+    hostname: jumphost
+    networks: { nkp: { ipv4_address: 172.28.10.5 } }
+
+  prism-central:
+    <<: *node
+    hostname: prism-central
+    environment: { LISTEN_PORTS: "9440" }
+    networks: { nkp: { ipv4_address: 172.28.10.10 } }
+
+  prism-element:
+    <<: *node
+    hostname: prism-element
+    environment: { LISTEN_PORTS: "9440" }
+    networks: { nkp: { ipv4_address: 172.28.10.20 } }
+
+  data-services-ip:
+    <<: *node
+    hostname: data-services-ip
+    environment: { LISTEN_PORTS: "3260,3205" }
+    networks: { nkp: { ipv4_address: 172.28.10.21 } }
+
+  cp-vip:              # stands in for kube-vip / load balancer
+    <<: *node
+    hostname: cp-vip
+    environment: { LISTEN_PORTS: "6443" }
+    networks: { nkp: { ipv4_address: 172.28.10.50 } }
+
+  cp1:
+    <<: *node
+    hostname: cp1
+    environment: { LISTEN_PORTS: *cp_ports }
+    networks: { nkp: { ipv4_address: 172.28.10.31 } }
+  cp2:
+    <<: *node
+    hostname: cp2
+    environment: { LISTEN_PORTS: *cp_ports }
+    networks: { nkp: { ipv4_address: 172.28.10.32 } }
+  cp3:
+    <<: *node
+    hostname: cp3
+    environment: { LISTEN_PORTS: *cp_ports }
+    networks: { nkp: { ipv4_address: 172.28.10.33 } }
+
+  worker1:
+    <<: *node
+    hostname: worker1
+    environment: { LISTEN_PORTS: *wk_ports }
+    networks: { nkp: { ipv4_address: 172.28.10.41 } }
+  worker2:
+    <<: *node
+    hostname: worker2
+    environment: { LISTEN_PORTS: *wk_ports }
+    networks: { nkp: { ipv4_address: 172.28.10.42 } }
+
+  registry:
+    <<: *node
+    hostname: registry
+    environment: { LISTEN_PORTS: "443" }
+    networks:
+      nkp:
+        ipv4_address: 172.28.10.60
+        aliases: [registry.nkp.lab]
+
+networks:
+  nkp:
+    ipam:
+      config: [{ subnet: 172.28.10.0/24 }]

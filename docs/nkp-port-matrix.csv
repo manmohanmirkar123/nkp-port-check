@@ -1,0 +1,50 @@
+source_role,target_group,target,port,proto,description
+bastion,PC,<PC>,9440,tcp,NKP CLI / CAPX bootstrap -> Prism Central API
+bastion,VIP,<VIP>,6443,tcp,kubectl / NKP CLI -> cluster API server
+bastion,CP_NODES,<CP_NODES>,22,tcp,SSH to control-plane nodes (troubleshooting)
+bastion,REGISTRY,registry-1.docker.io,443,tcp,Pull NKP bundles / images
+bastion,REGISTRY,ghcr.io,443,tcp,Pull NKP bundles / images
+bastion,REGISTRY,quay.io,443,tcp,Pull NKP bundles / images
+bastion,REGISTRY,registry.k8s.io,443,tcp,Pull NKP bundles / images
+cp,PC,<PC>,9440,tcp,CAPX + Nutanix CCM -> Prism Central API
+cp,PE,<PE>,9440,tcp,Nutanix CSI -> Prism Element API
+cp,DSIP,<DSIP>,3260,tcp,Nutanix CSI Volumes iSCSI data path
+cp,DSIP,<DSIP>,3205,tcp,Nutanix Volumes iSCSI redirect/discovery
+cp,REGISTRY,registry-1.docker.io,443,tcp,Container image pulls
+cp,REGISTRY,ghcr.io,443,tcp,Container image pulls
+cp,REGISTRY,quay.io,443,tcp,Container image pulls
+cp,REGISTRY,registry.k8s.io,443,tcp,Container image pulls
+cp,DNS,<DNS>,53,udp,DNS resolution
+cp,NTP,<NTP>,123,udp,Time sync
+cp,VIP,<VIP>,6443,tcp,Kubernetes API server (control-plane endpoint)
+cp,CP_NODES,<CP_NODES>,6443,tcp,Kubernetes API server on each CP node
+cp,CP_NODES,<CP_NODES>,2379,tcp,etcd client / peer
+cp,CP_NODES,<CP_NODES>,2380,tcp,etcd client / peer
+cp,CP_NODES,<CP_NODES>,10257,tcp,kube-controller-manager (secure)
+cp,CP_NODES,<CP_NODES>,10259,tcp,kube-scheduler (secure)
+cp,ALL_NODES,<ALL_NODES>,10250,tcp,kubelet API
+cp,ALL_NODES,<ALL_NODES>,179,tcp,Calico BGP
+cp,ALL_NODES,<ALL_NODES>,5473,tcp,Calico Typha
+cp,ALL_NODES,<ALL_NODES>,4789,udp,Calico VXLAN (if VXLAN mode)
+cp,ALL_NODES,<ALL_NODES>,1338,tcp,containerd metrics
+cp,ALL_NODES,<ALL_NODES>,10256,tcp,kube-proxy health
+cp,ALL_NODES,<ALL_NODES>,30000-32767,tcp,Kubernetes NodePort range
+worker,PC,<PC>,9440,tcp,CAPX + Nutanix CCM -> Prism Central API
+worker,PE,<PE>,9440,tcp,Nutanix CSI -> Prism Element API
+worker,DSIP,<DSIP>,3260,tcp,Nutanix CSI Volumes iSCSI data path
+worker,DSIP,<DSIP>,3205,tcp,Nutanix Volumes iSCSI redirect/discovery
+worker,REGISTRY,registry-1.docker.io,443,tcp,Container image pulls
+worker,REGISTRY,ghcr.io,443,tcp,Container image pulls
+worker,REGISTRY,quay.io,443,tcp,Container image pulls
+worker,REGISTRY,registry.k8s.io,443,tcp,Container image pulls
+worker,DNS,<DNS>,53,udp,DNS resolution
+worker,NTP,<NTP>,123,udp,Time sync
+worker,VIP,<VIP>,6443,tcp,Kubernetes API server (control-plane endpoint)
+worker,CP_NODES,<CP_NODES>,6443,tcp,Kubernetes API server on each CP node
+worker,ALL_NODES,<ALL_NODES>,10250,tcp,kubelet API
+worker,ALL_NODES,<ALL_NODES>,179,tcp,Calico BGP
+worker,ALL_NODES,<ALL_NODES>,5473,tcp,Calico Typha
+worker,ALL_NODES,<ALL_NODES>,4789,udp,Calico VXLAN (if VXLAN mode)
+worker,ALL_NODES,<ALL_NODES>,1338,tcp,containerd metrics
+worker,ALL_NODES,<ALL_NODES>,10256,tcp,kube-proxy health
+worker,ALL_NODES,<ALL_NODES>,30000-32767,tcp,Kubernetes NodePort range

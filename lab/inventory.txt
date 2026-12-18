@@ -1,0 +1,7 @@
+# host      role     [ssh-user]
+cp1         cp
+cp2         cp
+cp3         cp
+worker1     worker
+worker2     worker
+jumphost    bastion

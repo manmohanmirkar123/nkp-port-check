@@ -1,0 +1,30 @@
+# --- Bastion / NKP CLI host ---
+bastion        | PC        | 9440        | tcp | NKP CLI / CAPX bootstrap -> Prism Central API
+bastion        | VIP       | 6443        | tcp | kubectl / NKP CLI -> cluster API server
+bastion        | CP_NODES  | 22          | tcp | SSH to control-plane nodes (troubleshooting)
+bastion        | REGISTRY  | 443         | tcp | Pull NKP bundles / images
+
+# --- All NKP nodes -> Nutanix infra ---
+nodes          | PC        | 9440        | tcp | CAPX + Nutanix CCM -> Prism Central API
+nodes          | PE        | 9440        | tcp | Nutanix CSI -> Prism Element API
+nodes          | DSIP      | 3260        | tcp | Nutanix CSI Volumes iSCSI data path
+nodes          | DSIP      | 3205        | tcp | Nutanix Volumes iSCSI redirect/discovery
+nodes          | REGISTRY  | 443         | tcp | Container image pulls
+nodes          | DNS       | 53          | udp | DNS resolution
+nodes          | NTP       | 123         | udp | Time sync
+
+# --- Kubernetes control plane ---
+nodes          | VIP       | 6443        | tcp | Kubernetes API server (control-plane endpoint)
+nodes          | CP_NODES  | 6443        | tcp | Kubernetes API server on each CP node
+cp             | CP_NODES  | 2379,2380   | tcp | etcd client / peer
+cp             | CP_NODES  | 10257       | tcp | kube-controller-manager (secure)
+cp             | CP_NODES  | 10259       | tcp | kube-scheduler (secure)
+
+# --- Node to node (CNI / kubelet / metrics) ---
+nodes          | ALL_NODES | 10250       | tcp | kubelet API
+nodes          | ALL_NODES | 179         | tcp | Calico BGP
+nodes          | ALL_NODES | 5473        | tcp | Calico Typha
+nodes          | ALL_NODES | 4789        | udp | Calico VXLAN (if VXLAN mode)
+nodes          | ALL_NODES | 1338        | tcp | containerd metrics
+nodes          | ALL_NODES | 10256       | tcp | kube-proxy health
+nodes          | ALL_NODES | 30000-32767 | tcp | Kubernetes NodePort range (sampled)

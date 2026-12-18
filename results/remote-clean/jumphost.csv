@@ -1,0 +1,7 @@
+source_role,source_host,target_group,target,port,proto,result,description
+bastion,jumphost,PC,172.28.10.10,9440,tcp,OPEN,"NKP CLI / CAPX bootstrap -> Prism Central API"
+bastion,jumphost,VIP,172.28.10.50,6443,tcp,OPEN,"kubectl / NKP CLI -> cluster API server"
+bastion,jumphost,CP_NODES,172.28.10.31,22,tcp,OPEN,"SSH to control-plane nodes (troubleshooting)"
+bastion,jumphost,CP_NODES,172.28.10.32,22,tcp,OPEN,"SSH to control-plane nodes (troubleshooting)"
+bastion,jumphost,CP_NODES,172.28.10.33,22,tcp,OPEN,"SSH to control-plane nodes (troubleshooting)"
+bastion,jumphost,REGISTRY,registry.nkp.lab,443,tcp,OPEN,"Pull NKP bundles / images"

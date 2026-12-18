@@ -1,0 +1,59 @@
+NKP port check  role=cp  host=cp1  timeout=2s
+GROUP      TARGET                       PORT    PROTO RESULT    DESCRIPTION
+----------------------------------------------------------------------------------------------------
+PC         172.28.10.10                 9440    tcp   OPEN      CAPX + Nutanix CCM -> Prism Central API
+PE         172.28.10.20                 9440    tcp   OPEN      Nutanix CSI -> Prism Element API
+DSIP       172.28.10.21                 3260    tcp   OPEN      Nutanix CSI Volumes iSCSI data path
+DSIP       172.28.10.21                 3205    tcp   OPEN      Nutanix Volumes iSCSI redirect/discovery
+REGISTRY   registry.nkp.lab             443     tcp   OPEN      Container image pulls
+DNS        (not set)                    53      udp   SKIP      DNS resolution
+NTP        (not set)                    123     udp   SKIP      Time sync
+VIP        172.28.10.50                 6443    tcp   OPEN      Kubernetes API server (control-plane endpoint)
+CP_NODES   172.28.10.32                 6443    tcp   OPEN      Kubernetes API server on each CP node
+CP_NODES   172.28.10.33                 6443    tcp   OPEN      Kubernetes API server on each CP node
+CP_NODES   172.28.10.32                 2379    tcp   OPEN      etcd client / peer
+CP_NODES   172.28.10.32                 2380    tcp   OPEN      etcd client / peer
+CP_NODES   172.28.10.33                 2379    tcp   OPEN      etcd client / peer
+CP_NODES   172.28.10.33                 2380    tcp   OPEN      etcd client / peer
+CP_NODES   172.28.10.32                 10257   tcp   OPEN      kube-controller-manager (secure)
+CP_NODES   172.28.10.33                 10257   tcp   OPEN      kube-controller-manager (secure)
+CP_NODES   172.28.10.32                 10259   tcp   OPEN      kube-scheduler (secure)
+CP_NODES   172.28.10.33                 10259   tcp   OPEN      kube-scheduler (secure)
+ALL_NODES  172.28.10.32                 10250   tcp   OPEN      kubelet API
+ALL_NODES  172.28.10.33                 10250   tcp   OPEN      kubelet API
+ALL_NODES  172.28.10.41                 10250   tcp   OPEN      kubelet API
+ALL_NODES  172.28.10.42                 10250   tcp   OPEN      kubelet API
+ALL_NODES  172.28.10.32                 179     tcp   OPEN      Calico BGP
+ALL_NODES  172.28.10.33                 179     tcp   OPEN      Calico BGP
+ALL_NODES  172.28.10.41                 179     tcp   OPEN      Calico BGP
+ALL_NODES  172.28.10.42                 179     tcp   OPEN      Calico BGP
+ALL_NODES  172.28.10.32                 5473    tcp   OPEN      Calico Typha
+ALL_NODES  172.28.10.33                 5473    tcp   OPEN      Calico Typha
+ALL_NODES  172.28.10.41                 5473    tcp   OPEN      Calico Typha
+ALL_NODES  172.28.10.42                 5473    tcp   OPEN      Calico Typha
+ALL_NODES  172.28.10.32                 4789    udp   SKIP      Calico VXLAN (if VXLAN mode)
+ALL_NODES  172.28.10.33                 4789    udp   SKIP      Calico VXLAN (if VXLAN mode)
+ALL_NODES  172.28.10.41                 4789    udp   SKIP      Calico VXLAN (if VXLAN mode)
+ALL_NODES  172.28.10.42                 4789    udp   SKIP      Calico VXLAN (if VXLAN mode)
+ALL_NODES  172.28.10.32                 1338    tcp   OPEN      containerd metrics
+ALL_NODES  172.28.10.33                 1338    tcp   OPEN      containerd metrics
+ALL_NODES  172.28.10.41                 1338    tcp   OPEN      containerd metrics
+ALL_NODES  172.28.10.42                 1338    tcp   OPEN      containerd metrics
+ALL_NODES  172.28.10.32                 10256   tcp   OPEN      kube-proxy health
+ALL_NODES  172.28.10.33                 10256   tcp   OPEN      kube-proxy health
+ALL_NODES  172.28.10.41                 10256   tcp   OPEN      kube-proxy health
+ALL_NODES  172.28.10.42                 10256   tcp   OPEN      kube-proxy health
+ALL_NODES  172.28.10.32                 30000   tcp   OPEN      Kubernetes NodePort range (sampled)
+ALL_NODES  172.28.10.32                 31383   tcp   OPEN      Kubernetes NodePort range (sampled)
+ALL_NODES  172.28.10.32                 32767   tcp   OPEN      Kubernetes NodePort range (sampled)
+ALL_NODES  172.28.10.33                 30000   tcp   OPEN      Kubernetes NodePort range (sampled)
+ALL_NODES  172.28.10.33                 31383   tcp   OPEN      Kubernetes NodePort range (sampled)
+ALL_NODES  172.28.10.33                 32767   tcp   OPEN      Kubernetes NodePort range (sampled)
+ALL_NODES  172.28.10.41                 30000   tcp   OPEN      Kubernetes NodePort range (sampled)
+ALL_NODES  172.28.10.41                 31383   tcp   OPEN      Kubernetes NodePort range (sampled)
+ALL_NODES  172.28.10.41                 32767   tcp   OPEN      Kubernetes NodePort range (sampled)
+ALL_NODES  172.28.10.42                 30000   tcp   OPEN      Kubernetes NodePort range (sampled)
+ALL_NODES  172.28.10.42                 31383   tcp   OPEN      Kubernetes NodePort range (sampled)
+ALL_NODES  172.28.10.42                 32767   tcp   OPEN      Kubernetes NodePort range (sampled)
+----------------------------------------------------------------------------------------------------
+OPEN: 48   REFUSED (fw open, no listener): 0   BLOCKED/FAILED: 0   SKIPPED: 6

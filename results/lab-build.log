@@ -1,0 +1,205 @@
+ Image nkp-port-lab:latest Building 
+ Image nkp-port-lab:latest Building 
+ Image nkp-port-lab:latest Building 
+ Image nkp-port-lab:latest Building 
+ Image nkp-port-lab:latest Building 
+ Image nkp-port-lab:latest Building 
+ Image nkp-port-lab:latest Building 
+ Image nkp-port-lab:latest Building 
+ Image nkp-port-lab:latest Building 
+ Image nkp-port-lab:latest Building 
+ Image nkp-port-lab:latest Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 6.04kB done
+#1 DONE 0.0s
+
+#2 [worker2 internal] load build definition from Dockerfile
+#2 transferring dockerfile: 600B 0.0s done
+#2 DONE 0.0s
+
+#3 [data-services-ip internal] load metadata for docker.io/library/debian:bookworm-slim
+#3 ...
+
+#4 [auth] library/debian:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [data-services-ip internal] load metadata for docker.io/library/debian:bookworm-slim
+#3 DONE 1.6s
+
+#5 [cp2 internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [data-services-ip 1/4] FROM docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#6 DONE 0.0s
+
+#7 [jumphost internal] load build context
+#7 transferring context: 13.23kB done
+#7 DONE 0.0s
+
+#8 [cp2 2/4] RUN if [ "1" = "1" ]; then       apt-get update && apt-get install -y --no-install-recommends         bash netcat-openbsd iptables iproute2 hostname dnsutils       && rm -rf /var/lib/apt/lists/*;     fi
+#8 CACHED
+
+#9 [prism-central 3/4] COPY nkp-port-check.sh lab/entrypoint.sh /lab/
+#9 DONE 0.0s
+
+#10 [jumphost 4/4] RUN chmod +x /lab/nkp-port-check.sh /lab/entrypoint.sh
+#10 DONE 0.1s
+
+#11 [prism-element] exporting to image
+#11 exporting layers 0.0s done
+#11 writing image sha256:c56b805ab7882e2be6fbd725553944c054f98d100cb902fe4a9fcd64035ed9ab done
+#11 naming to docker.io/library/nkp-port-lab:latest 0.0s done
+#11 DONE 0.1s
+
+#12 [worker2] exporting to image
+#12 exporting layers 0.0s done
+#12 writing image sha256:33b42d7288983b3ea64254cc1ef96c871e07dd96c612eee26f454ea48b75e643 done
+#12 naming to docker.io/library/nkp-port-lab:latest 0.0s done
+#12 DONE 0.1s
+
+#13 [cp-vip] exporting to image
+#13 exporting layers 0.0s done
+#13 writing image sha256:ce7b35c4aa9f81453721df6e2821dc54a13df95dbd40f0ef7893968e2c739fe3 done
+#13 naming to docker.io/library/nkp-port-lab:latest 0.0s done
+#13 DONE 0.1s
+
+#14 [cp3] exporting to image
+#14 exporting layers 0.0s done
+#14 writing image sha256:191aaf54bab10aa18e9d4c84cd432020474d971bec8d6f880c6ab9368afe8d20 done
+#14 naming to docker.io/library/nkp-port-lab:latest 0.0s done
+#14 DONE 0.1s
+
+#15 [cp1] exporting to image
+#15 exporting layers 0.0s done
+#15 writing image sha256:b7cb42d867f6cfb19b38c4ced752a40cab39f84da7c346b15d8a799b2a236ecc done
+#15 naming to docker.io/library/nkp-port-lab:latest 0.0s done
+#15 DONE 0.1s
+
+#16 [prism-central] exporting to image
+#16 exporting layers 0.0s done
+#16 writing image sha256:1d161456351ca6f67a278fb72103274575e8aa613fdc56eabf6afff09bcd04ea done
+#16 naming to docker.io/library/nkp-port-lab:latest 0.0s done
+#16 DONE 0.1s
+
+#17 [worker1] exporting to image
+#17 exporting layers 0.0s done
+#17 writing image sha256:05ba17bdc3186684ae635d48f609cc635bd2dacd47d44d7ae2bb911551fcdbe8 0.0s done
+#17 naming to docker.io/library/nkp-port-lab:latest 0.0s done
+#17 DONE 0.1s
+
+#18 [cp2] exporting to image
+#18 exporting layers 0.0s done
+#18 writing image sha256:88e8fffdcaf93ddbc69f777ce0ddbc9bbcc2d2696a4b2f045b31f23d1c644ac3 0.0s done
+#18 naming to docker.io/library/nkp-port-lab:latest 0.0s done
+#18 DONE 0.1s
+
+#19 [registry] exporting to image
+#19 exporting layers 0.0s done
+#19 writing image sha256:ebcd58763e8195253378cacb16f6618d8ddc2038942df95ace89e10347a2faf8 0.0s done
+#19 naming to docker.io/library/nkp-port-lab:latest 0.0s done
+#19 DONE 0.1s
+
+#20 [jumphost] exporting to image
+#20 exporting layers 0.0s done
+#20 writing image sha256:4777ff7e88012692f9e9d5581752387c292c57dc3c0895342d25aebae1cbde9c 0.0s done
+#20 naming to docker.io/library/nkp-port-lab:latest 0.0s done
+#20 DONE 0.1s
+
+#21 [data-services-ip] exporting to image
+#21 exporting layers done
+#21 writing image sha256:77fd975a8afbffa4ce4ef6c29cf54a5e541d95f67f54dc64ed308a2a6e6d630c 0.0s done
+#21 naming to docker.io/library/nkp-port-lab:latest 0.0s done
+#21 DONE 0.1s
+
+#22 [prism-element] resolving provenance for metadata file
+#22 DONE 0.1s
+
+#23 [prism-central] resolving provenance for metadata file
+#23 DONE 0.0s
+
+#24 [cp3] resolving provenance for metadata file
+#24 DONE 0.1s
+
+#25 [worker2] resolving provenance for metadata file
+#25 DONE 0.1s
+
+#26 [registry] resolving provenance for metadata file
+#26 DONE 0.1s
+
+#27 [jumphost] resolving provenance for metadata file
+#27 DONE 0.0s
+
+#28 [data-services-ip] resolving provenance for metadata file
+#28 DONE 0.0s
+
+#29 [cp1] resolving provenance for metadata file
+#29 DONE 0.0s
+
+#30 [cp2] resolving provenance for metadata file
+#30 DONE 0.1s
+
+#31 [worker1] resolving provenance for metadata file
+#31 DONE 0.0s
+
+#32 [cp-vip] resolving provenance for metadata file
+#32 DONE 0.0s
+ Image nkp-port-lab:latest Built 
+ Image nkp-port-lab:latest Built 
+ Image nkp-port-lab:latest Built 
+ Image nkp-port-lab:latest Built 
+ Image nkp-port-lab:latest Built 
+ Image nkp-port-lab:latest Built 
+ Image nkp-port-lab:latest Built 
+ Image nkp-port-lab:latest Built 
+ Image nkp-port-lab:latest Built 
+ Image nkp-port-lab:latest Built 
+ Image nkp-port-lab:latest Built 
+ Network lab_nkp Creating 
+ Network lab_nkp Creating 
+ Network lab_nkp Created 
+ Network lab_nkp Created 
+ Container lab-cp3-1 Creating 
+ Container lab-cp-vip-1 Creating 
+ Container lab-cp2-1 Creating 
+ Container lab-registry-1 Creating 
+ Container lab-prism-central-1 Creating 
+ Container lab-jumphost-1 Creating 
+ Container lab-cp1-1 Creating 
+ Container lab-prism-element-1 Creating 
+ Container lab-worker2-1 Creating 
+ Container lab-data-services-ip-1 Creating 
+ Container lab-worker1-1 Creating 
+ Container lab-prism-element-1 Created 
+ Container lab-cp-vip-1 Created 
+ Container lab-cp3-1 Created 
+ Container lab-registry-1 Created 
+ Container lab-cp1-1 Created 
+ Container lab-jumphost-1 Created 
+ Container lab-cp2-1 Created 
+ Container lab-prism-central-1 Created 
+ Container lab-worker1-1 Created 
+ Container lab-data-services-ip-1 Created 
+ Container lab-worker2-1 Created 
+ Container lab-worker2-1 Starting 
+ Container lab-cp3-1 Starting 
+ Container lab-cp-vip-1 Starting 
+ Container lab-cp1-1 Starting 
+ Container lab-cp2-1 Starting 
+ Container lab-data-services-ip-1 Starting 
+ Container lab-registry-1 Starting 
+ Container lab-prism-element-1 Starting 
+ Container lab-prism-central-1 Starting 
+ Container lab-worker1-1 Starting 
+ Container lab-jumphost-1 Starting 
+ Container lab-worker2-1 Started 
+ Container lab-cp3-1 Started 
+ Container lab-cp-vip-1 Started 
+ Container lab-cp1-1 Started 
+ Container lab-cp2-1 Started 
+ Container lab-data-services-ip-1 Started 
+ Container lab-registry-1 Started 
+ Container lab-prism-element-1 Started 
+ Container lab-prism-central-1 Started 
+ Container lab-worker1-1 Started 
+ Container lab-jumphost-1 Started 
